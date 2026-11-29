@@ -71,3 +71,9 @@ The GitHub Pages deployment is static; `app.py` remains available for local deve
 4. **Unlock Anywhere:** The receiver opens the link on any phone or computer, enters the key into the 3D lock box, and decrypts the message locally in their browser.
 
 > **Static Hosting Note:** Because this version runs purely in the browser with no backend server or database, accounts and saved link history stay in your browser's `localStorage`, and one-time burn/attempt tracking is per-browser rather than synced across separate devices.
+
+                          
+
+**Now our secret message is live on internet . Everyone can access the website through the link below .**
+
+**Website Link : https://deployer-sooty-six.vercel.app/ **
