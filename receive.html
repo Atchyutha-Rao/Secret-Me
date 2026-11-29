@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Secret Message Lock</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cyber-body receiver-body">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <main class="receiver-wrapper" data-page="receiver">
+        <section class="cyber-card receiver-card">
+            <header class="receiver-header">
+                <div class="shield-badge" aria-hidden="true">🔐</div>
+                <h1>Encrypted Lock Box</h1>
+                <p class="subtitle" id="receiverSubtitle">Enter the secret key to decrypt this message</p>
+            </header>
+
+            <!-- 3D Animated Lock Box -->
+            <div class="lockbox-stage" aria-hidden="true">
+                <div id="lockBox" class="lockbox">
+                    <div class="box-lid">
+                        <div class="lid-top"></div>
+                        <div class="lid-front"></div>
+                        <div class="lid-back"></div>
+                        <div class="lid-left"></div>
+                        <div class="lid-right"></div>
+                    </div>
+                    <div class="box-body">
+                        <div class="face front">
+                            <span class="vault-emblem" id="vaultEmblem">🔒</span>
+                        </div>
+                        <div class="face back"></div>
+                        <div class="face left"></div>
+                        <div class="face right"></div>
+                        <div class="face bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="expiryBadgeWrap" class="expiry-badge-wrap hidden">
+                <span class="tag tag-cyan" id="expiryBadgeText"></span>
+            </div>
+
+            <!-- Active Key Entry -->
+            <div id="unlockSection" class="unlock-section hidden">
+                <form id="unlockForm" class="unlock-form">
+                    <div class="form-group">
+                        <label for="receiverKeyInput">Secret Key</label>
+                        <input
+                            type="text"
+                            id="receiverKeyInput"
+                            class="cyber-input mono-input center-input"
+                            placeholder="SEC-XXXX-XXXX-XXXX"
+                            autocomplete="off"
+                            spellcheck="false"
+                            required
+                            autofocus
+                        >
+                    </div>
+
+                    <div id="receiverError" class="alert alert-error hidden" role="alert"></div>
+
+                    <button type="submit" id="unlockBtn" class="btn btn-primary btn-full">
+                        Unlock Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Decrypted Message Reveal -->
+            <div id="revealedCard" class="revealed-card hidden" aria-live="polite">
+                <div class="revealed-header">
+                    <span class="tag tag-green">Decrypted</span>
+                    <span id="unlockedTimestamp" class="unlocked-time"></span>
+                </div>
+                <pre id="revealedMessage" class="revealed-message"></pre>
+                <div class="revealed-actions">
+                    <button type="button" id="copySecretBtn" class="btn btn-secondary btn-sm">
+                        Copy Message
+                    </button>
+                    <span class="burn-warning">Save this message before closing.</span>
+                </div>
+            </div>
+
+            <!-- Invalid / Used / Expired State -->
+            <div id="terminalStateCard" class="terminal-card hidden">
+                <h2 id="terminalTitle"></h2>
+                <p id="terminalDesc"></p>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="js/crypto.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/receiver.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Secret Message Lock</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cyber-body">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         AUTH VIEW (Sign In / Create Account)
+         ===================================================================== -->
+    <main id="authView" class="auth-wrapper">
+        <section class="cyber-card auth-card">
+            <div class="brand-header">
+                <div class="shield-badge" aria-hidden="true">🛡️</div>
+                <h1>Secret Message Lock</h1>
+                <p class="subtitle">Zero-knowledge browser encryption &amp; key-locked links</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Account Access Mode">
+                <button
+                    type="button"
+                    role="tab"
+                    class="auth-tab active"
+                    data-auth-tab="login"
+                    aria-selected="true"
+                >
+                    Sign In
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class="auth-tab"
+                    data-auth-tab="register"
+                    aria-selected="false"
+                >
+                    Create Account
+                </button>
+            </div>
+
+            <!-- Sign In Panel -->
+            <div id="loginPanel" class="auth-panel">
+                <div id="loginError" class="alert alert-error hidden" role="alert"></div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input
+                            type="text"
+                            id="loginUsername"
+                            name="username"
+                            class="cyber-input"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                class="cyber-input"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-toggle-password="loginPassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">
+                        Sign In
+                    </button>
+                </form>
+
+                <p class="auth-footnote">
+                    New here? Click <strong>Create Account</strong> above to set up your username and password.
+                </p>
+            </div>
+
+            <!-- Create Account Panel -->
+            <div id="registerPanel" class="auth-panel hidden">
+                <div id="registerError" class="alert alert-error hidden" role="alert"></div>
+
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="regUsername">Choose Username</label>
+                        <input
+                            type="text"
+                            id="regUsername"
+                            name="username"
+                            class="cyber-input"
+                            placeholder="e.g. alex_sec"
+                            minlength="3"
+                            maxlength="32"
+                            pattern="[A-Za-z0-9_.-]+"
+                            title="3-32 characters: letters, numbers, underscores, dots, or hyphens"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="regPassword"
+                                name="password"
+                                class="cyber-input"
+                                placeholder="At least 6 characters"
+                                minlength="6"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-toggle-password="regPassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="regConfirmPassword"
+                                name="confirm_password"
+                                class="cyber-input"
+                                placeholder="Re-enter password"
+                                minlength="6"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-toggle-password="regConfirmPassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-full">
+                        Create Account &amp; Continue
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         SENDER DASHBOARD VIEW
+         ===================================================================== -->
+    <div id="dashboardView" class="hidden">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="topbar-brand">
+                    <span class="shield-icon" aria-hidden="true">🛡️</span>
+                    <div>
+                        <h1>Secret Message Lock</h1>
+                        <span class="topbar-subtitle">AES-256 Encrypted Link Builder</span>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-badge" id="currentUserBadge">👤 User</span>
+                    <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-container">
+            <section class="summary-strip" aria-label="Link Summary">
+                <div class="summary-tile">
+                    <span class="summary-label">Total Links</span>
+                    <strong class="summary-value" id="statTotalMessages">0</strong>
+                </div>
+                <div class="summary-tile">
+                    <span class="summary-label">Active</span>
+                    <strong class="summary-value text-cyan" id="statActiveMessages">0</strong>
+                </div>
+                <div class="summary-tile">
+                    <span class="summary-label">Opened</span>
+                    <strong class="summary-value text-green" id="statOpenedMessages">0</strong>
+                </div>
+                <div class="summary-tile">
+                    <span class="summary-label">Expired</span>
+                    <strong class="summary-value text-muted" id="statExpiredMessages">0</strong>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <!-- Left: New Secret Message -->
+                <section class="cyber-card compose-card">
+                    <div class="card-header">
+                        <h2>Create Secret Link</h2>
+                        <span class="tag tag-cyan">AES-256-GCM</span>
+                    </div>
+
+                    <form id="createMessageForm" class="compose-form">
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="messageInput">Secret Message</label>
+                                <span class="char-counter" id="charCounter">0 / 10,000</span>
+                            </div>
+                            <textarea
+                                id="messageInput"
+                                class="cyber-textarea"
+                                rows="5"
+                                maxlength="10000"
+                                placeholder="Write your confidential message, password, or note..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="keyInput">Secret Key</label>
+                            <div class="input-action-group">
+                                <input
+                                    type="text"
+                                    id="keyInput"
+                                    class="cyber-input mono-input"
+                                    placeholder="Click Generate or auto-created on submit"
+                                    autocomplete="off"
+                                >
+                                <button type="button" id="generateKeyBtn" class="btn btn-secondary">
+                                    Generate
+                                </button>
+                                <button type="button" id="copyKeyBtn" class="btn btn-outline">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expirySelect">Link Expiration</label>
+                            <select id="expirySelect" class="cyber-select">
+                                <option value="15">15 Minutes</option>
+                                <option value="60" selected>1 Hour</option>
+                                <option value="1440">24 Hours</option>
+                                <option value="10080">7 Days</option>
+                                <option value="0">Never Expires</option>
+                            </select>
+                        </div>
+
+                        <div id="createErrorBanner" class="alert alert-error hidden" role="alert"></div>
+
+                        <button type="submit" id="createMessageBtn" class="btn btn-primary btn-full">
+                            🔒 Lock &amp; Create Link
+                        </button>
+                    </form>
+
+                    <div id="createdResult" class="created-result hidden">
+                        <div class="created-result-header">
+                            <span class="tag tag-green">Encrypted Link Ready</span>
+                            <span class="created-id" id="createdMessageId"></span>
+                        </div>
+
+                        <div class="created-field">
+                            <label for="createdReceiveUrl">Receiver Link (Share Anywhere)</label>
+                            <div class="input-action-group">
+                                <input type="text" id="createdReceiveUrl" class="cyber-input mono-input" readonly>
+                                <button type="button" id="copyLinkBtn" class="btn btn-secondary">
+                                    Copy Link
+                                </button>
+                                <a id="openCreatedLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                    Open
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="created-field">
+                            <label for="createdSecretKey">Secret Key (Send Separately)</label>
+                            <div class="input-action-group">
+                                <input type="text" id="createdSecretKey" class="cyber-input mono-input" readonly>
+                                <button type="button" id="copyCreatedKeyBtn" class="btn btn-secondary">
+                                    Copy Key
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="created-quick-actions">
+                            <button type="button" id="copyBothBtn" class="btn btn-outline btn-sm btn-full">
+                                Copy Link + Key
+                            </button>
+                            <button type="button" id="shareCreatedBtn" class="btn btn-secondary btn-sm btn-full hidden">
+                                Share
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right: Saved Links -->
+                <section class="cyber-card monitor-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Your Secret Links</h2>
+                            <p class="helper-text">Encrypted links stay saved in your browser for quick copying.</p>
+                        </div>
+                        <button type="button" id="refreshMessagesBtn" class="btn btn-outline btn-sm">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="filter-bar" role="tablist" aria-label="Filter secret links">
+                        <button type="button" class="filter-pill active" data-filter="all">All</button>
+                        <button type="button" class="filter-pill" data-filter="active">Active</button>
+                        <button type="button" class="filter-pill" data-filter="used">Opened</button>
+                        <button type="button" class="filter-pill" data-filter="expired">Expired</button>
+                    </div>
+
+                    <div id="messagesList" class="messages-list">
+                        <div class="empty-state">No secret links created yet.</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="js/crypto.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
